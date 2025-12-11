@@ -1,162 +1,134 @@
-ATM Simulation Program in C
+Team Members
+1.MERLA DHARMA SUDHEER-AP25110010274
 
-This project is a simple ATM (Automated Teller Machine) Simulation written in C.
-It allows a user to:
+2.KURMALA MYTRESH-AP25110010080
 
-Create an account with an initial balance
+3.KUDURU DILEEP-AP25110010966
 
-Enter a password (used as PIN)
+4.TOKALA BRAHMA TEJA-AP25110010840
 
-Choose ATM operations
+Objective
+The main objective of this project is to develop a simple ATM simulation program in the C language that can perform basic banking operations such as checking balance, depositing money, withdrawing money, and viewing transaction history based on user input. The program uses arrays to store transaction details and allows users to interact with the ATM menu effectively.
 
-Deposit money
+This project helps students understand user input handling, arrays, looping, conditional statements, and basic programming logic required to implement real-world applications.
 
-Withdraw money
+Problem Statement
+Design and implement a simple ATM system using C that:
 
-Transfer money
+Accepts a PIN from the user for authentication.
 
-Check account balance
+Allows the user to check their current account balance.
 
+Enables the user to deposit and withdraw money.
 
-The program uses basic C concepts such as if-else, switch-case, user input, and arithmetic operations.
+Stores each transaction (deposit/withdrawal) in an array.
 
+Displays the entire transaction history using array values.
 
----
+Handles invalid inputs such as wrong PIN, invalid amounts, or insufficient balance.
 
-📌 Features
+Provides a menu-based interface that repeats until the user chooses to exit.
 
-✔ Password (PIN) Verification
+Algorithm / Logic
 
-The user must enter the correct password before performing any operation.
+Start the program.
 
-✔ Basic ATM Menu
+Declare variables for PIN, user input, balance, and an array to store transactions.
 
-The program provides the following options:
+Ask the user to enter the ATM PIN.
 
-1️⃣ Check Balance
-2️⃣ Deposit Money
-3️⃣ Withdraw Money
-4️⃣ Transfer Money
+If the entered PIN is wrong, display an error and end the program.
 
-✔ Simple Arithmetic Updates
+If the PIN is correct, display the ATM menu.
 
-Each operation shows the updated balance after deposit, withdrawal, or transfer.
+Input the user’s choice of operation.
 
+Use a loop to repeatedly show the menu until the user exits.
 
----
+For each choice:
 
-📁 Project Structure
+If Balance Check: Display the current balance.
 
-ATM-Simulation/
-│
-├── atm.c          # Main C program
-└── README.md      # Documentation
+If Deposit: ► Ask the user for the amount. ► Add the amount to the balance. ► Store the amount in the transaction array.
 
+If Withdraw: ► Ask the user for the amount. ► Check if balance is sufficient. ► Subtract the amount from the balance. ► Store the negative value in the transaction array.
 
----
+If Transaction History: ► Display all values stored in the transaction array.
 
-🛠 Requirements
+If Exit: ► Break the loop and end the program.
 
-To compile and run the program, you will need:
+If an invalid choice is entered, show an error message.
 
-A C compiler (GCC, Clang, MSVC, TinyCC, etc.)
+Repeat steps 6–9 until the user selects Exit.
 
-Any operating system (Windows / Mac / Linux)
+End the program.
 
-A terminal or IDE (CodeBlocks, VS Code, Dev C++, Turbo C, etc.)
+Program Explanation (Concepts Used)
 
+Variables
 
+Variables such as balance, choice, amount, and userPin are used to store user inputs, account balance, and menu options. The variable count is used to keep track of how many transactions have been stored.
 
----
+Arrays
+An integer array trans[50] is used to store all transactions performed by the user. Each deposit is stored as a positive value, and each withdrawal as a negative value. Arrays allow multiple values to be stored and retrieved efficiently.
 
-▶ How to Compile
+Input/Output Functions
+scanf() is used to take input from the user such as PIN, deposit amount, withdrawal amount, and menu choices. printf() is used to display messages, balance information, transaction history, and error messages.
 
-Using GCC:
+Conditional Statements
+if and else if statements are used to verify the PIN, check sufficient balance for withdrawal, validate amounts, and handle incorrect menu choices. These conditions help control the program flow based on the user’s input.
 
-gcc atm.c -o atm
+Looping (while loop)
+A while(1) loop is used to continuously display the ATM menu until the user chooses to exit. This allows the user to perform multiple operations in a single run of the program.
 
+Menu-Driven Logic
+The program displays a list of ATM options and allows the user to select one. Based on the chosen option, the program performs the appropriate action (check balance, deposit, withdraw, view transactions, or exit).
 
----
+Arithmetic Operations
+Addition is used to update the balance during deposits, and subtraction is used during withdrawals. Positive and negative values stored in the array help in representing transaction history.
 
-▶ How to Run
+Error Handling
+The program checks for invalid PIN entry, invalid menu options, negative deposit/withdraw values, and insufficient balance before withdrawing. This ensures safe and predictable program behavior.
 
-./atm
+Storage and Retrieval of Data Using Arrays
+The array is used to maintain a simple transaction history. Using a loop, the stored values are displayed to the user, showing deposits and withdrawals separately.
 
+⭐ Conclusion
 
----
+The ATM Simulation Program developed in C successfully demonstrates the practical use of fundamental programming concepts such as variables, arrays, loops, conditional statements, and user-defined menus. By incorporating arrays to store transaction history, the project showcases how data can be efficiently recorded, accessed, and managed within a program.
 
-💻 Program Flow
+This project not only replicates real-world ATM operations like balance inquiry, deposit, withdrawal, and transaction viewing but also strengthens understanding of control structures and user input handling. Through this implementation, students gain valuable hands-on experience in designing interactive console applications and applying logical thinking to solve practical problems using the C programming language.
 
-1️⃣ User sets a password
-2️⃣ User enters starting account balance
-3️⃣ ATM menu is displayed
-4️⃣ User selects an option
-5️⃣ User re-enters PIN for verification
-6️⃣ Program processes the selected operation
-7️⃣ Updated balance is shown
+Overall, the project reinforces core programming concepts and provides a strong foundation for further learning.
 
+Important Notes / Assumptions
 
----
+1.The ATM system assumes that the user enters a valid 4-digit PIN.
 
-🧠 Example Operations
+The initial account balance is assumed to be a predefined value (ex: 0 or 5000).
 
-✔ Deposit
+The maximum number of transactions stored is limited by the array size (e.g., 50).
 
-User enters deposit amount → new balance is displayed.
+The user cannot deposit or withdraw negative amounts.
 
-✔ Withdraw
+Withdrawal is allowed only if the current balance is sufficient.
 
-Amount is subtracted → updated balance is shown.
+The program does not connect to a real bank server; it is only a simulation.
 
-✔ Transfer
+The PIN is fixed and stored inside the program (not changeable by the user).
 
-Amount is "transferred" → displayed final balance.
+The program assumes the user will enter correct data types (integers).
 
-✔ Check Balance
+No interest, taxes, or additional banking features are calculated.
 
-Shows current account balance.
+10.Transaction history stores deposits as positive values and withdrawals as negative values.
 
+How to Compile and Run:
 
----
+Compile:
 
-⚠ Limitations
+gcc yourprogram.c -o
 
-Balance is not updated after each operation (it only shows the result).
+Run:
 
-Program ends after one operation.
-
-Password/PIN system is basic.
-
-No multiple accounts.
-
-No error checking for negative balances.
-
-
-
----
-
-🚀 Future Improvements
-
-Add looping menu (multiple operations)
-
-Update account balance after every action
-
-Add PIN retry limit
-
-Add bank account numbers for transfer
-
-Store account data in a file
-
-Make UI cleaner and more user friendly
-
-
-
----
-
-📜 License
-
-This project is free to use for learning and educational purposes.
-
-
----
-
+./output
