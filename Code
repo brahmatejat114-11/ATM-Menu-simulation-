@@ -2,89 +2,102 @@
 
 int main() {
 
-    // Variables to store different transaction amounts
-    float total_amount, transfer, deposite, withdraw;
+    int pin = 1234;          // Default ATM PIN
+    int userPin;             // Variable to store user entered PIN
+    int balance = 5000;      // Initial balance
+    int choice;              // Menu choice input
 
-    // Variables for password, pin, and user menu choice
-    int pin, password, user_input;
+    int trans[50];           // Array to store transaction amounts
+    int count = 0;           // Keeps track of number of transactions
 
-    // Ask user to enter a password for account access
-    printf("Enter your password to enter your account\n");
-    scanf("%d", &password);
+    // Ask user for PIN
+    printf("Enter ATM PIN: ");
+    scanf("%d", &userPin);
 
-    // User enters starting balance to create account
-    printf("Enter amount to create account\n");
-    scanf("%f", &total_amount);
+    // Check PIN validity
+    if (userPin != pin) {
+        printf("Wrong PIN.\n");
+        return 0;            // End program if PIN is wrong
+    }
 
-    // Display ATM menu options
-    printf("Enter 1 for check balance.\n");
-    printf("Enter 2 for deposit.\n");
-    printf("Enter 3 for withdraw.\n");
-    printf("Enter 4 for transfer.\n");
+    printf("Login Successful\n");
 
-    // Input user choice
-    scanf("%d", &user_input);
+    // Loop for showing menu repeatedly
+    while (1) {
 
-    // Ask user to enter PIN for verification
-    printf("Enter pin\n");
-    scanf("%d", &pin);
+        printf("\nATM MENU\n");
+        printf("1. Check Balance\n");
+        printf("2. Deposit Money\n");
+        printf("3. Withdraw Money\n");
+        printf("4. Transaction History\n");
+        printf("5. Exit\n");
 
-    // Check if PIN matches password
-    if (pin == password)
-    {
-        // Switch handles chosen menu operation
-        switch (user_input)
-        {
-            case 1: {
-                // Check balance
-                printf("Your total balance in your account is %.2f", total_amount);
-                break;
-            }
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
 
-            case 2: {
-                // Deposit money
-                printf("Enter amount to deposit\n");
-                scanf("%f", &deposite);
+        // Option 1: Check balance
+        if (choice == 1) {
+            printf("Balance = %d\n", balance);
+        }
 
-                float net_balance_after = total_amount + deposite;
+        // Option 2: Deposit
+        else if (choice == 2) {
+            int amount;
+            printf("Enter amount to deposit: ");
+            scanf("%d", &amount);
 
-                printf("Net balance after deposit is %.2f", net_balance_after);
-                break;
-            }
-
-            case 3: {
-                // Withdraw money
-                printf("Enter amount to withdraw\n");
-                scanf("%f", &withdraw);
-
-                float balance_after_withdraw = total_amount - withdraw;
-
-                printf("Net balance after withdraw is %.2f", balance_after_withdraw);
-                break;
-            }
-
-            case 4: {
-                // Transfer money
-                printf("Enter amount to transfer\n");
-                scanf("%f", &transfer);
-
-                float balance_after_transfer = total_amount - transfer;
-
-                printf("Net balance after transfer is %.2f", balance_after_transfer);
-                break;
-            }
-
-            default: {
-                // Invalid menu option
-                printf("Enter valid user input");
-                break;
+            if (amount > 0) {
+                balance += amount;         // Update balance
+                trans[count] = amount;     // Store deposit in array
+                count++;                   // Increase transaction count
+                printf("Deposited %d\n", amount);
+            } else {
+                printf("Invalid amount\n");
             }
         }
-    }
-    else
-    {
-        // Wrong PIN or password
-        printf("Your password is wrong. Please repeat the process again.");
+
+        // Option 3: Withdraw
+        else if (choice == 3) {
+            int amount;
+            printf("Enter amount to withdraw: ");
+            scanf("%d", &amount);
+
+            if (amount > 0 && amount <= balance) {
+                balance -= amount;         // Update balance
+                trans[count] = -amount;    // Store withdrawal as negative
+                count++;
+                printf("Withdrawn %d\n", amount);
+            } else {
+                printf("Invalid or insufficient balance\n");
+            }
+        }
+
+        // Option 4: Show transaction history
+        else if (choice == 4) {
+            printf("Transaction History:\n");
+
+            if (count == 0) {
+                printf("No transactions\n");
+            } else {
+                for (int i = 0; i < count; i++) {
+                    if (trans[i] > 0)
+                        printf("Deposit : %d\n", trans[i]);
+                    else
+                        printf("Withdraw: %d\n", -trans[i]);
+                }
+            }
+        }
+
+        // Option 5: Exit program
+        else if (choice == 5) {
+            printf("Exiting...\n");
+            break;           // Exit the loop
+        }
+
+        // Invalid menu input
+        else {
+            printf("Invalid choice\n");
+        }
     }
 
     return 0;
