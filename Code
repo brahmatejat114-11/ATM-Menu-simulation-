@@ -1,0 +1,91 @@
+#include <stdio.h>
+
+int main() {
+
+    // Variables to store different transaction amounts
+    float total_amount, transfer, deposite, withdraw;
+
+    // Variables for password, pin, and user menu choice
+    int pin, password, user_input;
+
+    // Ask user to enter a password for account access
+    printf("Enter your password to enter your account\n");
+    scanf("%d", &password);
+
+    // User enters starting balance to create account
+    printf("Enter amount to create account\n");
+    scanf("%f", &total_amount);
+
+    // Display ATM menu options
+    printf("Enter 1 for check balance.\n");
+    printf("Enter 2 for deposit.\n");
+    printf("Enter 3 for withdraw.\n");
+    printf("Enter 4 for transfer.\n");
+
+    // Input user choice
+    scanf("%d", &user_input);
+
+    // Ask user to enter PIN for verification
+    printf("Enter pin\n");
+    scanf("%d", &pin);
+
+    // Check if PIN matches password
+    if (pin == password)
+    {
+        // Switch handles chosen menu operation
+        switch (user_input)
+        {
+            case 1: {
+                // Check balance
+                printf("Your total balance in your account is %.2f", total_amount);
+                break;
+            }
+
+            case 2: {
+                // Deposit money
+                printf("Enter amount to deposit\n");
+                scanf("%f", &deposite);
+
+                float net_balance_after = total_amount + deposite;
+
+                printf("Net balance after deposit is %.2f", net_balance_after);
+                break;
+            }
+
+            case 3: {
+                // Withdraw money
+                printf("Enter amount to withdraw\n");
+                scanf("%f", &withdraw);
+
+                float balance_after_withdraw = total_amount - withdraw;
+
+                printf("Net balance after withdraw is %.2f", balance_after_withdraw);
+                break;
+            }
+
+            case 4: {
+                // Transfer money
+                printf("Enter amount to transfer\n");
+                scanf("%f", &transfer);
+
+                float balance_after_transfer = total_amount - transfer;
+
+                printf("Net balance after transfer is %.2f", balance_after_transfer);
+                break;
+            }
+
+            default: {
+                // Invalid menu option
+                printf("Enter valid user input");
+                break;
+            }
+        }
+    }
+    else
+    {
+        // Wrong PIN or password
+        printf("Your password is wrong. Please repeat the process again.");
+    }
+
+    return 0;
+}
